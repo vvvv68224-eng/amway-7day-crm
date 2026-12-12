@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>超凡 × 傑哥系統｜四階人才複製漏斗與七天跟進學習中心</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef3f8;
+      --primary: #1b365d;
+      --primary-light: #2e5b88;
+      --accent: #c88a2b;
+      --accent-soft: #fdf6ea;
+      --success: #246a49;
+      --success-soft: #edf7f2;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(27, 54, 93, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "DFKai-SB", "標楷體", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 24px 20px 20px;
+      box-shadow: 0 4px 16px rgba(27, 54, 93, 0.16);
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary-light); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main {
+      max-width: 1140px;
+      margin: 22px auto 48px;
+      padding: 0 20px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.28rem;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--primary-light);
+      font-size: 1.1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+    }
+    .stage-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary-light);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .day-title {
+      font-size: 1.14rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    .pill {
+      background: var(--accent-soft);
+      color: #8a5a10;
+      border: 1px solid #f0d39e;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .script-box {
+      background: #f9fbfd;
+      border: 1px dashed #b8c7d9;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 8px 0;
+    }
+    .script-label {
+      font-weight: bold;
+      color: var(--primary-light);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .search-bar {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .lesson-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .lesson-tag {
+      display: inline-block;
+      background: var(--success-soft);
+      color: var(--success);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-bottom: 1px solid #eef2f6;
+      cursor: pointer;
+    }
+    .task-row:last-child { border-bottom: none; }
+    .task-row input[type="checkbox"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+    .task-row.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e4ebf1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-light), var(--success));
+      transition: width 0.25s ease;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+    .btn:hover { background: var(--primary-light); }
+    .btn.secondary {
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn.small {
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      margin-top: 0;
+    }
+    textarea, input[type="text"], select {
+      font-family: inherit;
+      font-size: 0.96rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 10px;
+      background: #fafbfd;
+    }
+    .copy-msg {
+      color: var(--success);
+      font-weight: bold;
+      margin-left: 8px;
+      font-size: 0.92rem;
+    }
+    .crm-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+    }
+    .day-dots {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+    }
+    .dot-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #b8c7d9;
+      background: #fff;
+      color: var(--primary);
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .dot-btn.on {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.35rem; }
+      .tab-btn { font-size: 0.88rem; padding: 7px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="badge-row">
+        <span class="badge">超凡 × 傑哥系統</span>
+        <span class="badge">四階人才複製漏斗</span>
+        <span class="badge">七天跟進與智囊團說法庫</span>
+        <span class="badge">雲端／GitHub Pages／本機皆可使用</span>
+      </div>
+      <h1>超凡 × 傑哥系統｜四階人才複製漏斗與七天跟進學習中心</h1>
+      <p class="subtitle">王心妤（安麗白金領導人／騰宇企業社／旺林工作室）專屬重複學習與帶線實戰網頁</p>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-inner">
+      <button class="tab-btn active" data-tab="funnel">一、四階人才複製漏斗</button>
+      <button class="tab-btn" data-tab="seven-days">二、七天跟進怎麼說（Day 1～7）</button>
+      <button class="tab-btn" data-tab="mastermind">三、傑哥智囊團細部說法（16堂）</button>
+      <button class="tab-btn" data-tab="practice">四、21天三階段闖關與回報</button>
+      <button class="tab-btn" data-tab="crm">五、跟進追蹤表（本機儲存）</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1: FUNNEL -->
+    <section id="panel-funnel" class="panel active">
+      <div class="card">
+        <h2>超凡 × 傑哥「四階人才複製漏斗」總綱</h2>
+        <p>把龐大的教材轉化為可複製的四階路徑：<strong>第 0 階暖身引流 → 第 1 階破題 336 與七天跟進 → 第 2 階 21 天啟動三階段 → 第 3 階專業班批發與領導深挖</strong>。每次溝通只抓兩件事：<strong>1. 辦加入、2. 約下一次時間</strong>。</p>
+        <div class="grid-4">
+          <div class="stage-box">
+            <h3>第 0 階｜暖身引流</h3>
+            <p><strong>工具：</strong>《2026暖身紀錄表》、黃金漏斗（60名單→20卡→7核心→4經理）、超凡分析表（大海／大地／摩天大樓）。</p>
+            <p><strong>重點：</strong>先交友、找需求、引起好奇；落實「四換」與銷售順序（夢想→環境→人物→會議→機會→產品）。</p>
+          </div>
+          <div class="stage-box">
+            <h3>第 1 階｜破題與七天跟進</h3>
+            <p><strong>工具：</strong>336 破題（3價值、創業3本、6個好）、《七天跟進法則表》＆《邀約紀錄表》。</p>
+            <p><strong>重點：</strong>3～7 天內密集帶動，幫新人「開心門」、辦加入、建立信任，天數連貫、感情不斷線。</p>
+          </div>
+          <div class="stage-box">
+            <h3>第 2 階｜21天啟動三階段</h3>
+            <p><strong>工具：</strong>第一階（D1-7 暖身好習慣）、第二階（D8-14 行動練開口）、第三階（D15-21 輸出成績單）。</p>
+            <p><strong>重點：</strong>前 30 天嚴守「六不講」，逐步從被帶動者成為能借力、能分享的 A 角色。</p>
+          </div>
+          <div class="stage-box">
+            <h3>第 3 階｜批發倍增與深挖</h3>
+            <p><strong>工具：</strong>《行動管理2021平板》（健康／形象專業班）、四個如果 × 五個一、2689 深挖與超凡十二錦囊。</p>
+            <p><strong>重點：</strong>個人聚會是零售，專業班是批發；落實「三會三通」與「跟進八三法則」帶出領導人。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>超凡三層次對比與實戰避坑守則</h2>
+        <div class="grid-3">
+          <div class="script-box">
+            <span class="script-label">超凡三層次定位（直銷／安麗／超凡）</span>
+            直銷是「大海」（機會多但良莠不齊）；安麗是「大地」（全球第一日用品夥伴平台，穩健安心）；超凡是「摩天大樓」（教做人與家文化，幫人規劃財富、健康、家庭、朋友、自由、保障六六大順人生）。
+          </div>
+          <div class="script-box">
+            <span class="script-label">銷售六步順序（不可倒著做）</span>
+            ① 銷售他的夢想 → ② 銷售超凡環境 → ③ 銷售人物 → ④ 銷售會議 → ⑤ 銷售安麗機會 → ⑥ 銷售產品（用到忍不住才分享）。
+          </div>
+          <div class="script-box">
+            <span class="script-label">新人前 30 天「六不講」保護原則</span>
+            初見面不講、時間短不講、無工具不講、工作時間不講、電話中不講、單獨一人不講；先讓新人學會基本功再出去分享。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SEVEN DAYS -->
+    <section id="panel-seven-days" class="panel">
+      <div class="card">
+        <h2>七天跟進法則：每天怎麼說、怎麼帶？</h2>
+        <p>新人不是自己會動，而是前七天有沒有被帶動。Day 1～Day 5 重在「開心門」，可依新人的接受程度在 <strong>3～7 天內彈性複選完成</strong>，每次結束都要確認下一步約定（點擊各日「複製話術」可直接複製到 LINE 備忘）。</p>
+      </div>
+      <div id="sevenDaysContainer"></div>
+    </section>
+
+    <!-- TAB 3: MASTERMIND -->
+    <section id="panel-mastermind" class="panel">
+      <div class="card">
+        <h2>傑哥線上智囊團細部說法（基礎 8 堂 ＋ 進階 8 堂）</h2>
+        <p>供自己內化消化、週三駐點帶線與對焦核心種子使用。輸入關鍵字（例如：<code>定位</code>、<code>長客</code>、<code>21%</code>、<code>A角色</code>、<code>聚會</code>）即可快速篩選說法。</p>
+        <input type="text" id="searchInput" class="search-bar" placeholder="搜尋課程名稱、細部說法或實戰應用..." />
+      </div>
+      <div id="mastermindContainer"></div>
+    </section>
+
+    <!-- TAB 4: PRACTICE (21 DAYS) -->
+    <section id="panel-practice" class="panel">
+      <div class="card">
+        <h2>21天啟動計畫三階段（Skool 闖關檢核與 LINE 回報卡）</h2>
+        <p>七天跟進完成後進入 21 天三階段。勾選完成任務後，按下方按鈕即可一鍵生成排好版的戰果回報卡貼到 LINE 群組。</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="progressText" style="font-weight:bold; color:var(--primary); margin-bottom:12px;">已完成：0 / 0（0%）</div>
+        <div id="checklistContainer"></div>
+        <button class="btn" id="genReportBtn">產生 LINE 戰果回報卡</button>
+        <button class="btn secondary" id="resetChecksBtn">清除勾選</button>
+        <textarea id="reportOutput" placeholder="點擊「產生 LINE 戰果回報卡」後，這裡會出現可直接複製貼上的回報內容..."></textarea>
+        <button class="btn" id="copyReportBtn">複製回報文字</button>
+        <span class="copy-msg" id="copyStatus"></span>
+      </div>
+    </section>
+
+    <!-- TAB 5: CRM -->
+    <section id="panel-crm" class="panel">
+      <div class="card">
+        <h2>新人七天跟進與三階段追蹤表（資料自動保存在本機瀏覽器）</h2>
+        <div class="crm-form">
+          <input type="text" id="cDate" placeholder="日期（如 12/12）" />
+          <input type="text" id="cName" placeholder="新朋友姓名" />
+          <input type="text" id="cRef" placeholder="推薦人" />
+          <input type="text" id="cARole" placeholder="A角色（借力對象）" />
+          <select id="cStage">
+            <option value="暖身期">第0階：暖身期</option>
+            <option value="七天跟進中" selected>第1階：七天跟進中</option>
+            <option value="21天一階(D1-7)">第2階：21天一階(D1-7)</option>
+            <option value="21天二階(D8-14)">第2階：21天二階(D8-14)</option>
+            <option value="21天三階(D15-21)">第2階：21天三階(D15-21)</option>
+            <option value="專業班/銅章培育">第3階：專業班/銅章培育</option>
+          </select>
+          <input type="text" id="cNote" placeholder="跟進紀錄／下次約定時間" />
+        </div>
+        <button class="btn" id="addCrmBtn">＋ 新增夥伴進度</button>
+        <button class="btn secondary" id="exportCsvBtn">匯出 Excel (CSV)</button>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>新朋友</th>
+              <th>推薦人 / A角色</th>
+              <th>目前階段</th>
+              <th>七天燈號（1～7）</th>
+              <th>跟進紀錄／下次約定</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="crmBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const sevenDaysData = [
+      {
+        day: "Day 1",
+        topic: "破題 336",
+        time: "建議 10～15 分鐘・輕鬆開場",
+        say: "「今天花 10 分鐘跟你分享一個很輕鬆的想法，沒有推銷壓力。安麗跟超凡系統有三個價值：收入不受限制的 1+1 累積、有錢有閒有健康的生活方式、還有有人教有人幫的團隊。創業三本很簡單：1,000 元本錢、符合法定年齡與推薦人本事、加上你本人願意一起學習；換個牌子用還有六個好（一環二安、免費、賺錢、旅遊、保障、慈善）。」",
+        action: "講完立刻辦好加入或留下聯絡方式，並約定下一次見面或參觀公司的時間（1.加入、2.約下一次時間）。"
+      },
+      {
+        day: "Day 2",
+        topic: "參觀安麗公司／體驗中心",
+        time: "建議 30 分鐘內・眼見為憑",
+        say: "「先確認你今天方便停留的時間，我們 30 分鐘內走一趟。眼見為憑，讓你親眼看看公司的規模與實力，順便請你喝一罐 XS 感受一下，有什麼想法或疑問都可以直接問我。」",
+        action: "創造與引導需求，回答疑慮但不一次講完所有事，重點是讓對方願意繼續了解，並約定下次產品示範時間。"
+      },
+      {
+        day: "Day 3",
+        topic: "看產品示範",
+        time: "體驗互動・建立信心",
+        say: "「真正的相信來自親身體驗，先成為產品的愛用者，才有分享的底氣。我們不是硬推銷，而是讓你看到每天都會用到的日用品與健康市場有多大、多有感。」",
+        action: "多一點互動、讓對方親自感受，引導他從「換個牌子用」開始建立自用習慣，並約定獎金制度與加入溝通。"
+      },
+      {
+        day: "Day 4",
+        topic: "講獎金制度",
+        time: "建立希望・看懂資產累積",
+        say: "「這份事業不是只用時間換薪水，而是透過 1+1 累積與團隊複製建立資產。重點不在算得多複雜，而是讓你看到努力背後有希望、有保障，值得長期投入。」",
+        action: "協助完成加入手續，並對焦他對這份事業的期待與下一步規劃。"
+      },
+      {
+        day: "Day 5",
+        topic: "給價值觀／三個規劃",
+        time: "對齊優先順序・堅定信念",
+        say: "「我們一起看三個規劃：先規劃產品（自用營養早餐與日用品、了解長客意義）、再規劃學習（進會場與教室浸泡，人是環境的孩子）、最後規劃市場（成長與影響力）。價值觀一致才能走得長久。」",
+        action: "幫他看懂努力不只是換時間，並引導認識團隊夥伴與保姆角色。"
+      },
+      {
+        day: "Day 6",
+        topic: "找保姆融入團隊",
+        time: "建立歸屬感・陪伴參與",
+        say: "「人留下來很多時候不是因為制度，而是因為被支持、被鼓勵、有方向、有陪伴。今天我把你介紹給團隊的兄弟姐妹與保姆，我們一起參與、一起成長，你不是一個人。」",
+        action: "帶進會場或聚會，安排保姆與夥伴互動，避免讓新人乾坐旁聽。"
+      },
+      {
+        day: "Day 7",
+        topic: "訓練安麗 3456",
+        time: "建立行動力・簡單重複",
+        say: "「成功不是靠一時爆發，而是把簡單的事持續做。我們從三確（目標明確、方向正確、表達精確）、四程序（心態→能力→組織→業績）、五個一／五件事與六個累積開始，一步一步穩穩往前。」",
+        action: "幫他排定第一週的微行動（營養早餐、1號長客、進會場或 21 天啟動計畫第一階段），確認下一步約定。"
+      }
+    ];
+
+    const mastermindData = [
+      { series: "基礎核心", num: "第 1 堂", title: "定位", say: "先釐清是消費者還是經營者（老闆），落實四定（定心、定位、定點、定時）。安麗是為自己修一條永續管道，不是替推薦人做。", apply: "帶新人做三個規劃中的學習與市場規劃，看懂可累積的事業價值。" },
+      { series: "基礎核心", num: "第 2 堂", title: "引流", say: "盤點緣故市場（從小到大通訊錄）與陌生市場（3～5公里生活圈、興趣社群），不預設立場；列名單後先找領導人討論再行動。", apply: "陪新人列名單並依需求分類，先用關心近況破冰、不急著講事業。" },
+      { series: "基礎核心", num: "第 3 堂", title: "轉化", say: "每次溝通只抓兩件事：1. 辦加入、2. 約下一次時間。每次只講一個重點，不一次講完；透過體驗中心眼見為憑與示範創造需求。", apply: "控制參觀時間在 30 分鐘內、336 破題控制在 10～15 分鐘，辦好加入立刻約下次。" },
+      { series: "基礎核心", num: "第 4 堂", title: "留存", say: "用每天營養早餐（蛋白素＋超纖飲＋Double X）、1號長客、健康／形象專業班與團隊陪伴留住人。人留下來是因為被支持、被鼓勵、有方向、有陪伴。", apply: "幫新人建立早餐自用習慣，並引導認識專業班助教與團隊夥伴。" },
+      { series: "基礎核心", num: "第 5 堂", title: "傳播", say: "訓練新人學會五大分享、寫自己的故事、發起承轉合動態，並學會銷售領導人（當橋樑），做到目標明確、方向正確、表達精確。", apply: "在週五會場或聚會安排推薦人與新人雙人上台分享，練習表達改變。" },
+      { series: "基礎核心", num: "第 6 堂", title: "信仰", say: "建立六個相信（事實、經驗、公司、產品、團隊、自己），看懂安麗公平、公正、公開與世代世襲保障。知道沒有力量，相信才有力量。", apply: "用真實見證故事化解家人潑冷水的動搖，強化長期信念。" },
+      { series: "基礎核心", num: "第 7 堂", title: "3456", say: "掌握三確、四程序（心態→能力→組織→業績）、五個一／五件事、六個累積。會做安麗的做目標，不會做安麗的做業績。", apply: "每週跟核心夥伴檢核每週必查三數（推薦人數、累積分數、銷售次數）。" },
+      { series: "基礎核心", num: "第 8 堂", title: "336 七天跟進", say: "掌握 Day 1～Day 7 黃金節奏，依新人接受度在 3～7 天內彈性跑完。一次帶一群人會死一群人，要一個一個帶。", apply: "依新人接受度調整節奏與複選項目，保持天數連貫與感情不斷線。" },
+      { series: "進階實戰", num: "第 1 堂", title: "借力使力不費力", say: "善用 ABC 法則（你是 B 橋樑、推薦人／老師是 A 角色、新朋友是 C），借會場、借專業班、借體驗中心；先使力（付出、配合旁市場）再借力。", apply: "教夥伴不要自己跟親友硬碰硬講制度，學會推崇 A 角色與約見面。" },
+      { series: "進階實戰", num: "第 2 堂", title: "如何成為 A 角色", say: "從被帶動者升級為能幫下線談單、講 336、帶跑七天法則的 A 角色，多做拇指領導（讚美肯定），不做食指領導。", apply: "夥伴進入 21 天第三階段後，陪他演練 10 分鐘 336 與 2 分鐘營養早餐 OPP。" },
+      { series: "進階實戰", num: "第 3 堂", title: "解決意義提升抗壓力", say: "釐清為什麼做（意義）大於怎麼做（方法）；只有目標沒有問題，目標大問題就小；把冷水與挫折轉化為爭氣不生氣的動力。", apply: "當夥伴遇到拒絕或家人反對時，幫他對焦內在理由與大目標。" },
+      { series: "進階實戰", num: "第 4 堂", title: "建立長客跟 GAR 計算", say: "鎖定每月 1 號營養早餐長客循環，並學會拆解組織結構與 GAR 積分，建立可複製的長客與倍增邏輯。", apply: "教核心夥伴算清楚長客循環與組織結構，把日常體驗變成穩定循環。" },
+      { series: "進階實戰", num: "第 5 堂", title: "如何上 21%", say: "拆解從 3% 到 21%（10,000 PV）的階段業績與人數配置，落實月初當月末做、月末當月初做，用點線面結構穩健上聘。", apply: "把 10,000 PV 拆解成專業班學員、早餐長客與核心種子人數。" },
+      { series: "進階實戰", num: "第 6 堂", title: "如何做有效聚會", say: "家庭聚會重視互動與氣氛，不單獨生硬推銷；落實會前會（對焦需求）、會中會（專注配合）、會後會（促簽與約下次）。", apply: "每次聚會前後都落實會前會與會後會，確保每場都有明確下一步。" },
+      { series: "進階實戰", num: "第 7 堂", title: "人從眾", say: "善用環境同化與從眾效應（見到多大場面，就下多大決心），帶新人走進大教室與年度大會，鎖定每月 24 號提前報名月卡與大會。", apply: "善用每月 24 號票務節點，帶夥伴組團進會場借大場面定心。" },
+      { series: "進階實戰", num: "第 8 堂", title: "寫自己的故事", say: "提煉個人轉變歷程（過去痛點 → 遇見契機 → 現在改變 → 未來願景），用真感情就是好文章感動人心。", apply: "引導夥伴寫出真實改變故事，在聚會與社群自然分享希望。" }
+    ];
+
+    const stages21 = [
+      {
+        stageTitle: "第一階段：第 1～7 天｜開始暖身，建立好習慣",
+        tasks: [
+          "1. 依照圖示完成綁定匯款帳號（每月 15 號獎金發放日）",
+          "2. 認識 App 系統小幫手「小安」並截圖留存",
+          "3. 看完行動大學「新人專區」與「陳怡傑長客實戰分享」並寫下一句重點",
+          "4. 參加一週三次實體課（或長紅 246 線上課會後會截圖 3 次）",
+          "5. 了解營養早餐基礎三品項（蛋白素、營養超纖飲、Double X）",
+          "6. 知道早餐長客訂購方式與每月 1 號日期",
+          "7. 知道每月 24 號報名下個月月卡及大會規則"
+        ]
+      },
+      {
+        stageTitle: "第二階段：第 8～14 天｜開始行動，練習開口",
+        tasks: [
+          "1. 試著跟 3 位朋友聊天關心近況（先不講事業）並記錄",
+          "2. 發 1 篇輕資產創業或想改變的起承轉合限動／貼文",
+          "3. 進教室學習後寫下反饋與反省",
+          "4. 認識至少 3 位其他領導人並記錄互動過程",
+          "5. 記錄分享喝營養早餐的口味與體感",
+          "6. 在群組積極互動回覆不潛水",
+          "7. 與推薦人討論專業班方向（健康／形象班）並認識至少 1 位助教"
+        ]
+      },
+      {
+        stageTitle: "第三階段：第 15～21 天｜開始輸出，打造自己的成績單",
+        tasks: [
+          "1. 參加過大會並寫下日期與心得反饋",
+          "2. 聽完定位，掌握陳老師領導人特質與精神並分享心得",
+          "3. 學會與領導人討論名單並善用暖線記錄表",
+          "4. 學習五大分享，能簡單分享改變收穫與自我介紹",
+          "5. 成為橋樑，引導夥伴認識推薦人（學習銷售領導人）",
+          "6. 完成 21 天成長小結與未來想合作的對象名單"
+        ]
+      }
+    ];
+
+    // Render 7 Days
+    const sevenContainer = document.getElementById("sevenDaysContainer");
+    sevenDaysData.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "day-card";
+      div.innerHTML = `
+        <div class="day-header">
+          <span class="day-title">${item.day}｜${item.topic}</span>
+          <div>
+            <span class="pill">${item.time}</span>
+            <button class="btn secondary small" onclick="copyDayScript(${idx})">複製話術</button>
+          </div>
+        </div>
+        <div class="script-box">
+          <span class="script-label">怎麼說（話術重點）</span>
+          <div>${item.say}</div>
+        </div>
+        <div><strong>怎麼帶（跟進動作）：</strong>${item.action}</div>
+      `;
+      sevenContainer.appendChild(div);
+    });
+
+    window.copyDayScript = function(idx) {
+      const item = sevenDaysData[idx];
+      const txt = `【${item.day}｜${item.topic}】\n怎麼說：${item.say}\n怎麼帶：${item.action}`;
+      navigator.clipboard?.writeText(txt);
+      alert(`已複製 ${item.day}（${item.topic}）話術與動作！`);
+    };
+
+    // Render Mastermind
+    const mmContainer = document.getElementById("mastermindContainer");
+    function renderMastermind(filterText = "") {
+      mmContainer.innerHTML = "";
+      const q = filterText.trim().toLowerCase();
+      const filtered = mastermindData.filter(m =>
+        !q ||
+        m.title.toLowerCase().includes(q) ||
+        m.say.toLowerCase().includes(q) ||
+        m.apply.toLowerCase().includes(q) ||
+        m.series.toLowerCase().includes(q)
+      );
+      if (filtered.length === 0) {
+        mmContainer.innerHTML = '<div class="card"><p>找不到符合的課程關鍵字，請換個詞試試。</p></div>';
+        return;
+      }
+      filtered.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "lesson-item";
+        div.innerHTML = `
+          <div style="margin-bottom:6px;">
+            <span class="lesson-tag">${m.series}</span>
+            <strong style="font-size:1.08rem; color:var(--primary);">${m.num}｜${m.title}</strong>
+          </div>
+          <p style="margin:4px 0;"><strong>細部說法：</strong>${m.say}</p>
+          <p style="margin:4px 0; color:var(--muted);"><strong>實戰應用：</strong>${m.apply}</p>
+        `;
+        mmContainer.appendChild(div);
+      });
+    }
+    renderMastermind();
+    document.getElementById("searchInput").addEventListener("input", e => renderMastermind(e.target.value));
+
+    // Render 21-Day Checklist
+    const clContainer = document.getElementById("checklistContainer");
+    const stateKey = "amway_21day_skool_checks_v1";
+    let checkedMap = {};
+    try { checkedMap = JSON.parse(localStorage.getItem(stateKey) || "{}"); } catch (e) {}
+
+    let flatTasks = [];
+    stages21.forEach((st, sIdx) => {
+      const box = document.createElement("div");
+      box.className = "script-box";
+      box.style.marginBottom = "14px";
+      const title = document.createElement("span");
+      title.className = "script-label";
+      title.textContent = st.stageTitle;
+      box.appendChild(title);
+
+      st.tasks.forEach((tText, tIdx) => {
+        const key = `${sIdx}_${tIdx}`;
+        flatTasks.push({ key, text: tText, stage: st.stageTitle });
+        const row = document.createElement("label");
+        row.className = "task-row" + (checkedMap[key] ? " done" : "");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!checkedMap[key];
+        const span = document.createElement("span");
+        span.textContent = tText;
+        cb.addEventListener("change", () => {
+          checkedMap[key] = cb.checked;
+          row.classList.toggle("done", cb.checked);
+          try { localStorage.setItem(stateKey, JSON.stringify(checkedMap)); } catch (e) {}
+          updateProgress();
+        });
+        row.appendChild(cb);
+        row.appendChild(span);
+        box.appendChild(row);
+      });
+      clContainer.appendChild(box);
+    });
+
+    function updateProgress() {
+      const total = flatTasks.length;
+      const done = flatTasks.filter(item => !!checkedMap[item.key]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `21天啟動總進度：${done} / ${total}（${pct}%）`;
+    }
+    updateProgress();
+
+    document.getElementById("genReportBtn").addEventListener("click", () => {
+      const doneList = flatTasks.filter(item => !!checkedMap[item.key]);
+      const lines = [
+        "【21天啟動計畫｜戰果打卡回報】",
+        `目前總進度：${doneList.length} / ${flatTasks.length}（${Math.round((doneList.length / flatTasks.length) * 100)}%）`,
+        doneList.length ? "已完成任務：\n" + doneList.map(x => "✅ " + x.text).join("\n") : "尚未勾選完成任務",
+        "今日學習心得與下一步約定：（請填寫）"
+      ];
+      document.getElementById("reportOutput").value = lines.join("\n\n");
+      document.getElementById("copyStatus").textContent = "";
+    });
+
+    document.getElementById("resetChecksBtn").addEventListener("click", () => {
+      checkedMap = {};
+      try { localStorage.removeItem(stateKey); } catch (e) {}
+      document.querySelectorAll("#checklistContainer input[type='checkbox']").forEach(cb => {
+        cb.checked = false;
+        cb.parentElement.classList.remove("done");
+      });
+      document.getElementById("reportOutput").value = "";
+      document.getElementById("copyStatus").textContent = "";
+      updateProgress();
+    });
+
+    document.getElementById("copyReportBtn").addEventListener("click", () => {
+      const out = document.getElementById("reportOutput");
+      if (!out.value.trim()) return;
+      out.select();
+      navigator.clipboard?.writeText(out.value).then(() => {
+        document.getElementById("copyStatus").textContent = "已複製到剪貼簿！";
+      }).catch(() => {
+        document.execCommand("copy");
+        document.getElementById("copyStatus").textContent = "已複製！";
+      });
+    });
+
+    // CRM Logic
+    const crmKey = "amway_7day_crm_records_v1";
+    let crmRecords = [];
+    try { crmRecords = JSON.parse(localStorage.getItem(crmKey) || "[]"); } catch (e) {}
+
+    function saveCrm() {
+      try { localStorage.setItem(crmKey, JSON.stringify(crmRecords)); } catch (e) {}
+    }
+
+    function renderCrm() {
+      const tbody = document.getElementById("crmBody");
+      tbody.innerHTML = "";
+      if (crmRecords.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#52606d;">目前尚無紀錄，請從上方新增夥伴開始追蹤。</td></tr>';
+        return;
+      }
+      crmRecords.forEach((rec, idx) => {
+        const tr = document.createElement("tr");
+        let dotsHtml = '<div class="day-dots">';
+        for (let d = 1; d <= 7; d++) {
+          const on = rec.days && rec.days[d];
+          dotsHtml += `<button class="dot-btn ${on ? 'on' : ''}" onclick="toggleCrmDay(${idx}, ${d})">${d}</button>`;
+        }
+        dotsHtml += '</div>';
+        tr.innerHTML = `
+          <td>${rec.date || "-"}</td>
+          <td><strong>${rec.name}</strong></td>
+          <td>${rec.ref || "-"} / ${rec.aRole || "-"}</td>
+          <td>${rec.stage}</td>
+          <td>${dotsHtml}</td>
+          <td>${rec.note || "-"}</td>
+          <td style="text-align:center;"><button class="btn secondary small" onclick="deleteCrm(${idx})">刪除</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.toggleCrmDay = function(idx, day) {
+      if (!crmRecords[idx].days) crmRecords[idx].days = {};
+      crmRecords[idx].days[day] = !crmRecords[idx].days[day];
+      saveCrm();
+      renderCrm();
+    };
+
+    window.deleteCrm = function(idx) {
+      crmRecords.splice(idx, 1);
+      saveCrm();
+      renderCrm();
+    };
+
+    document.getElementById("addCrmBtn").addEventListener("click", () => {
+      const name = document.getElementById("cName").value.trim();
+      if (!name) { alert("請輸入新朋友姓名"); return; }
+      crmRecords.unshift({
+        date: document.getElementById("cDate").value.trim(),
+        name,
+        ref: document.getElementById("cRef").value.trim(),
+        aRole: document.getElementById("cARole").value.trim(),
+        stage: document.getElementById("cStage").value,
+        note: document.getElementById("cNote").value.trim(),
+        days: {}
+      });
+      saveCrm();
+      renderCrm();
+      ["cDate", "cName", "cRef", "cARole", "cNote"].forEach(id => document.getElementById(id).value = "");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["日期", "新朋友", "推薦人", "A角色", "目前階段", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "跟進紀錄"];
+      const rows = crmRecords.map(r => [
+        r.date, r.name, r.ref, r.aRole, r.stage,
+        ...[1,2,3,4,5,6,7].map(d => (r.days && r.days[d]) ? "V" : ""),
+        r.note
+      ].map(v => `"${(v || "").replace(/"/g, '""')}"`).join(","));
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "超凡七天跟進與夥伴追蹤表.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderCrm();
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
