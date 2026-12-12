@@ -339,6 +339,23 @@
       .tab-btn { font-size: 0.88rem; padding: 7px 11px; }
     }
   html { line-break: strict; } body { overflow-wrap: break-word; } h1, h2, h3, button { text-wrap: balance; } .grid-2, .grid-3, .grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+
+    .funnel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .funnel-grid .stage-box { padding: clamp(16px, 3vw, 26px); }
+    .funnel-grid h3 { font-size: 1.15rem; text-wrap: wrap; }
+    .funnel-grid h4 { margin: 1rem 0 .25rem; color: var(--primary); }
+    .funnel-grid p, .funnel-grid li { line-height: 1.75; }
+    .funnel-grid .stage-focus { font-weight: 700; color: var(--primary); }
+    .funnel-grid ul { margin: .25rem 0 0; padding-inline-start: 1.4em; }
+    .funnel-grid li + li { margin-block-start: .25rem; }
+    .funnel-grid .stage-invite { background: var(--accent-soft); border-top-color: var(--accent); }
+    .slide-canvas h4 { font-size: clamp(1.3rem, 3vw, 2rem); color: var(--primary); margin: 0 0 .7em; }
+    .slide-canvas p { font-size: clamp(1.06rem, 2.2vw, 1.35rem); line-height: 1.65; }
+    .slide-canvas .slide-lead { color: var(--primary); font-weight: 700; }
+    .slide-canvas ol { padding-inline-start: 1.45em; font-size: clamp(1.06rem, 2.2vw, 1.32rem); line-height: 1.65; }
+    .slide-canvas li + li { margin-block-start: .45em; }
+    .deck-button[aria-pressed="true"] { background: var(--primary); color: white; }
+    @media (max-width: 740px) { .funnel-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -371,28 +388,36 @@
     <section id="panel-funnel" class="panel active">
       <div class="card">
         <h2>超凡 × 傑哥「四階人才複製漏斗」總綱</h2>
-        <p>把龐大的教材轉化為可複製的四階路徑：<strong>第 0 階暖身引流 → 第 1 階破題 336 與七天跟進 → 第 2 階 21 天啟動三階段 → 第 3 階專業班批發與領導深挖</strong>。每次溝通只抓兩件事：<strong>1. 辦加入、2. 約下一次時間</strong>。</p>
-        <div class="grid-4">
-          <div class="stage-box">
+        <p><strong>336 破題：</strong>讓新人想認識領導人，並約好下一次見面。</p>
+        <div class="grid-4 funnel-grid">
+          <article class="stage-box">
             <h3>第 0 階｜暖身引流</h3>
-            <p><strong>工具：</strong>《2026暖身紀錄表》、黃金漏斗（60名單→20卡→7核心→4經理）、超凡分析表（大海／大地／摩天大樓）。</p>
-            <p><strong>重點：</strong>先交友、找需求、引起好奇；落實「四換」與銷售順序（夢想→環境→人物→會議→機會→產品）。</p>
-          </div>
-          <div class="stage-box">
-            <h3>第 1 階｜破題與七天跟進</h3>
-            <p><strong>工具：</strong>336 破題（3價值、創業3本、6個好）、《七天跟進法則表》＆《邀約紀錄表》。</p>
-            <p><strong>重點：</strong>3～7 天內密集帶動，幫新人「開心門」、辦加入、建立信任，天數連貫、感情不斷線。</p>
-          </div>
-          <div class="stage-box">
-            <h3>第 2 階｜21天啟動三階段</h3>
-            <p><strong>工具：</strong>第一階（D1-7 暖身好習慣）、第二階（D8-14 行動練開口）、第三階（D15-21 輸出成績單）。</p>
-            <p><strong>重點：</strong>前 30 天嚴守「六不講」，逐步從被帶動者成為能借力、能分享的 A 角色。</p>
-          </div>
-          <div class="stage-box">
-            <h3>第 3 階｜批發倍增與深挖</h3>
-            <p><strong>工具：</strong>《行動管理2021平板》（健康／形象專業班）、四個如果 × 五個一、2689 深挖與超凡十二錦囊。</p>
-            <p><strong>重點：</strong>個人聚會是零售，專業班是批發；落實「三會三通」與「跟進八三法則」帶出領導人。</p>
-          </div>
+            <p class="stage-focus">先從關心和聊天開始，了解對方的需求，再引起好奇。</p>
+            <p>練習「四換」與分享順序：夢想 → 環境 → 人物 → 會議 → 機會 → 產品。</p>
+            <h4>使用工具</h4>
+            <ul><li>《2026 暖身紀錄表》</li><li>黃金漏斗（60 名單 → 20 卡 → 7 核心 → 4 經理）</li><li>超凡分析表（大海／大地／摩天大樓）</li></ul>
+          </article>
+          <article class="stage-box stage-invite">
+            <h3>第 1 階｜336 與七天跟進</h3>
+            <p class="stage-focus">讓新人想認識領導人，並約好下一次見面。</p>
+            <p>先聊新人最有興趣的價值，再介紹合適的領導人。確認下次的日期、時間與地點，依新人的步調在 3～7 天內安排後續。</p>
+            <h4>使用工具</h4>
+            <ul><li>336：三個價值、創業三本、六個好</li><li>《七天跟進法則表》與《邀約紀錄表》</li></ul>
+          </article>
+          <article class="stage-box">
+            <h3>第 2 階｜21 天啟動</h3>
+            <p class="stage-focus">前 30 天遵守「六不講」，先熟悉基本步驟。</p>
+            <p>從跟著做開始，逐步練習找夥伴協助和分享自己的經驗。</p>
+            <h4>使用工具</h4>
+            <ul><li>第 1～7 天｜暖身，建立好習慣</li><li>第 8～14 天｜行動，練習開口</li><li>第 15～21 天｜整理並分享成果</li></ul>
+          </article>
+          <article class="stage-box">
+            <h3>第 3 階｜專業班與領導培養</h3>
+            <p class="stage-focus">透過個人聚會練習分享，透過專業班帶動團隊學習。</p>
+            <p>使用「三會三通」與「跟進八三法則」培養領導人。</p>
+            <h4>使用工具</h4>
+            <ul><li>《行動管理 2021 平板》（健康／形象專業班）</li><li>四個如果 × 五個一</li><li>2689 深挖、超凡十二錦囊</li></ul>
+          </article>
         </div>
       </div>
 
@@ -497,10 +522,10 @@
     const sevenDaysData = [
       {
         day: "Day 1",
-        topic: "破題 336",
+        topic: "336 破題｜想認識領導人，約好下一次",
         time: "建議 10～15 分鐘・輕鬆開場",
-        say: "「今天花 10 分鐘跟你分享一個很輕鬆的想法，沒有推銷壓力。安麗跟超凡系統有三個價值：收入不受限制的 1+1 累積、有錢有閒有健康的生活方式、還有有人教有人幫的團隊。創業三本很簡單：1,000 元本錢、符合法定年齡與推薦人本事、加上你本人願意一起學習；換個牌子用還有六個好（一環二安、免費、賺錢、旅遊、保障、慈善）。」",
-        action: "講完立刻辦好加入或留下聯絡方式，並約定下一次見面或參觀公司的時間（1.加入、2.約下一次時間）。"
+        say: "「剛剛聊的三個價值裡，你對哪一個最有興趣？我想介紹一位領導人給你認識。你可以聽聽他的經驗，也可以問你剛才提到的問題。這週三晚上或週六下午，你哪個時間比較方便？」",
+        action: "先聽新人最有興趣的重點，再說明為什麼想介紹這位領導人。對方有意願後，當場確認日期、時間及地點或線上方式。"
       },
       {
         day: "Day 2",
@@ -549,7 +574,7 @@
     const mastermindData = [
       { series: "基礎核心", num: "第 1 堂", title: "定位", say: "先釐清是消費者還是經營者（老闆），落實四定（定心、定位、定點、定時）。安麗是為自己修一條永續管道，不是替推薦人做。", apply: "帶新人做三個規劃中的學習與市場規劃，看懂可累積的事業價值。" },
       { series: "基礎核心", num: "第 2 堂", title: "引流", say: "盤點緣故市場（從小到大通訊錄）與陌生市場（3～5公里生活圈、興趣社群），不預設立場；列名單後先找領導人討論再行動。", apply: "陪新人列名單並依需求分類，先用關心近況破冰、不急著講事業。" },
-      { series: "基礎核心", num: "第 3 堂", title: "轉化", say: "每次溝通只抓兩件事：1. 辦加入、2. 約下一次時間。每次只講一個重點，不一次講完；透過體驗中心眼見為憑與示範創造需求。", apply: "控制參觀時間在 30 分鐘內、336 破題控制在 10～15 分鐘，辦好加入立刻約下次。" },
+      { series: "基礎核心", num: "第 3 堂", title: "轉化", say: "336 破題先讓新人想認識領導人，再約好下一次見面。每次只講一個重點，不一次講完；透過體驗中心眼見為憑與示範創造需求。", apply: "控制參觀時間在 30 分鐘內、336 破題控制在 10～15 分鐘，新人有意願後，當場確認下次見面的時間與方式。" },
       { series: "基礎核心", num: "第 4 堂", title: "留存", say: "用每天營養早餐（蛋白素＋超纖飲＋Double X）、1號長客、健康／形象專業班與團隊陪伴留住人。人留下來是因為被支持、被鼓勵、有方向、有陪伴。", apply: "幫新人建立早餐自用習慣，並引導認識專業班助教與團隊夥伴。" },
       { series: "基礎核心", num: "第 5 堂", title: "傳播", say: "訓練新人學會五大分享、寫自己的故事、發起承轉合動態，並學會銷售領導人（當橋樑），做到目標明確、方向正確、表達精確。", apply: "在週五會場或聚會安排推薦人與新人雙人上台分享，練習表達改變。" },
       { series: "基礎核心", num: "第 6 堂", title: "信仰", say: "建立六個相信（事實、經驗、公司、產品、團隊、自己），看懂安麗公平、公正、公開與世代世襲保障。知道沒有力量，相信才有力量。", apply: "用真實見證故事化解家人潑冷水的動搖，強化長期信念。" },
